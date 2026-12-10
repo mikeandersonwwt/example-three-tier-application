@@ -10,6 +10,9 @@ export default async function Home() {
           To-Do List
         </h1>
 
+        {/* Blue line */}
+        <div className="h-1 bg-blue-500 mb-8 rounded"></div>
+
         {/* Add task form */}
         <form action={createTask} className="flex gap-2 mb-8">
           <input

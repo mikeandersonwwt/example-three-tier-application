@@ -10,6 +10,21 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+// GET /colors — list all available colors
+app.get('/colors', (_req, res) => {
+  const colors = [
+    { name: 'red', hex: '#EF4444' },
+    { name: 'blue', hex: '#3B82F6' },
+    { name: 'green', hex: '#10B981' },
+    { name: 'yellow', hex: '#FBBF24' },
+    { name: 'purple', hex: '#A855F7' },
+    { name: 'pink', hex: '#EC4899' },
+    { name: 'orange', hex: '#F97316' },
+    { name: 'gray', hex: '#6B7280' },
+  ];
+  res.json(colors);
+});
+
 // GET /tasks — list all tasks
 app.get('/tasks', async (_req, res) => {
   const { rows } = await db.query('SELECT * FROM tasks ORDER BY created_at ASC');
